@@ -47,6 +47,10 @@ footer.site { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--l
 @media (min-width: 48rem) { .product { grid-template-columns: 1fr 1fr; } }
 .gallery { display: grid; gap: 0.75rem; }
 .gallery img { width: 100%; height: auto; max-height: 70vh; object-fit: contain; border-radius: var(--radius); }
+.spin { position: relative; cursor: grab; touch-action: pan-y; user-select: none; }
+.spin:active { cursor: grabbing; }
+.spin:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: var(--radius); }
+.spin-badge { position: absolute; top: 0.5rem; left: 0.5rem; padding: 0.1rem 0.45rem; font-size: 0.8rem; border-radius: var(--radius); background: rgb(0 0 0 / 0.6); color: #fff; }
 .buy .price, .product .price { font-size: 1.6rem; font-weight: 700; margin: 0.5rem 0 1rem; }
 label { display: block; margin: 0.75rem 0; font-weight: 600; }
 select, input[type="number"] { display: block; margin-top: 0.25rem; padding: 0.4rem 0.5rem; font: inherit; color: inherit; background: var(--background); border: 1px solid var(--line); border-radius: 0.4rem; min-width: 6rem; }

@@ -1,9 +1,8 @@
-import { imagesFor, type Product, spinFor, StorefrontError, type Variant, viewFor } from "@commercus/storefront";
+import { imagesFor, type Product, StorefrontError, type Variant, viewFor } from "@commercus/storefront";
 import { useEffect, useState } from "preact/hooks";
 import { storefront } from "../lib/storefront";
 import Model3D from "./Model3D";
 import Orbit from "./Orbit";
-import Spin from "./Spin";
 import VariantPicker from "./VariantPicker";
 
 interface Props {
@@ -24,8 +23,7 @@ async function render(markdown: string | null | undefined): Promise<string> {
  * A product page: gallery, title, the variant choice and the description. The gallery starts with
  * the chosen variant's own image, where it has one (a colour's photo or render). A product with a 3D
  * view (the variant's own or else the product's) gets a switch between "Galerij" and "3D": a model
- * the visitor turns, in the chosen colour, or pictures taken all around it. A product with only an
- * older 360° view shows that in the gallery, after the first image. Built into the page,
+ * the visitor turns, in the chosen colour, or pictures taken all around it. Built into the page,
  * then checked against the API in the browser, so a change in the admin shows before the next build
  * and a product that was removed says so instead of being sold.
  */
@@ -51,7 +49,6 @@ export default function ProductView({ initial, descriptionHtml }: Props) {
   }, [initial.slug]);
 
   const view = viewFor(product, chosen);
-  const spin = view ? undefined : spinFor(product, chosen);
   const images = imagesFor(product, chosen);
   // Without pictures, the 3D view is the gallery.
   const in3d = view !== undefined && (mode === "3d" || images.length === 0);
@@ -83,12 +80,11 @@ export default function ProductView({ initial, descriptionHtml }: Props) {
           ) : (
             <Orbit view={view} title={product.title} />
           )
-        ) : images.length > 0 || spin ? (
+        ) : images.length > 0 ? (
           <>
             {images.slice(0, 1).map((image) => (
               <img key={image.url} src={image.url} alt={image.alt ?? product.title} width={image.width} height={image.height} loading="eager" />
             ))}
-            {spin && <Spin spin={spin} title={product.title} />}
             {images.slice(1).map((image) => (
               <img key={image.url} src={image.url} alt={image.alt ?? product.title} width={image.width} height={image.height} loading="lazy" />
             ))}

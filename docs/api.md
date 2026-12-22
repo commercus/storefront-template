@@ -57,3 +57,15 @@ Een product kan een 360°-weergave hebben (`product.spins`): beelden rondom het 
 of voor het hele product, gemaakt door een koppeling zoals Printstudio. `spinFor(product, variant)`
 geeft die van de gekozen variant, anders die van het product. `ProductView` toont hem met het eiland
 `Spin` na de eerste foto; een bezoeker draait hem door te slepen, te vegen of met de pijltjestoetsen.
+
+Een product kan ook een 3D-weergave hebben (`product.views`), per variant of voor het hele product.
+`viewFor(product, variant)` geeft die van de gekozen variant, anders die van het product. Dan krijgt
+de galerij een schakelaar "Galerij" / "3D", en vervangt de 3D-weergave een 360°-weergave:
+
+- **Een 3D-model** (`kind: "MODEL"`): het eiland `Model3D` toont het GLB-bestand met Googles
+  `<model-viewer>`, in de kleur van de variant (`view.colour`). Dat script is groot (zo'n 290 kB) en
+  wordt pas geladen als de bezoeker "3D" kiest.
+- **Rondom gefotografeerd** (`kind: "ORBIT"`): het eiland `Orbit` toont rijen beelden van laag naar
+  hoog, elke rij één WebP met `view.columns` vierkante beelden naast elkaar. Slepen draait het product
+  rond en kantelt het; zoomen kan met de knoppen, knijpen of ctrl en het scrollwiel. De rij waarop hij
+  begint laadt eerst, de rest zodra de bezoeker beweegt.

@@ -119,4 +119,7 @@ table.lines { width: 100%; margin: 1rem 0; border-collapse: collapse; }
 table.lines th, table.lines td { padding: 0.6rem 0.4rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 table.lines .amount { text-align: right; white-space: nowrap; }
 table.lines input { width: 5rem; min-width: 0; }
+table.lines .article { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+table.lines .article > div { flex: 1 1 6rem; min-width: 0; }
+table.lines .article img { flex: none; width: 4rem; height: 4rem; object-fit: cover; border-radius: calc(var(--radius) / 2); }
 .draft { padding: 0.75rem 1rem; background: color-mix(in srgb, #f59e0b 15%, transparent); border-radius: var(--radius); }

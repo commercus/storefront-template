@@ -135,3 +135,12 @@ table.lines .article img { flex: none; width: 4rem; height: 4rem; object-fit: co
   table.cart-lines input { width: 4rem; }
 }
 .draft { padding: 0.75rem 1rem; background: color-mix(in srgb, #f59e0b 15%, transparent); border-radius: var(--radius); }
+
+/* Links and filters a thumb can hit. Fields at 1rem: an iPhone zooms the page in on smaller text. */
+@media (max-width: 760px) {
+  header.site nav a:not(.cart), footer.site nav a { padding-block: 0.65rem; }
+  footer.site nav { row-gap: 0; flex-wrap: wrap; }
+  header.site .cart { padding: 0.65rem; }
+  .filters .choice { padding: 0.55rem 0; }
+  .range-fields input[type="number"] { font-size: 1rem; min-height: 2.75rem; }
+}
